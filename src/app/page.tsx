@@ -67,7 +67,7 @@ export default function LandingPage() {
               </span>
             </span>
             <span className="block animate-[rise_0.9s_ease-out_0.16s_both]">
-              Studio
+              Marketing
             </span>
           </h1>
 
@@ -93,28 +93,34 @@ export default function LandingPage() {
 }
 
 function Gallery() {
+  const tiles = [
+    { label: "Brief / Hermes", index: "01", src: "https://picsum.photos/seed/katsher-hermes/600/800", offset: { rotate: -16, x: -120, y: -60 } },
+    { label: "Shot / La Mer", index: "02", src: "https://picsum.photos/seed/katsher-lamer/600/800", offset: { rotate: -12, x: -90, y: -36 } },
+    { label: "Series / Aman", index: "03", src: "https://picsum.photos/seed/katsher-aman/600/800", offset: { rotate: -8, x: -60, y: -20 } },
+    { label: "Edit / Dior", index: "04", src: "https://picsum.photos/seed/katsher-dior/600/800", offset: { rotate: -4, x: -30, y: -8 } },
+    { label: "Frame / Loewe", index: "05", src: "https://picsum.photos/seed/katsher-loewe/600/800", offset: { rotate: 0, x: 0, y: 0 } },
+    { label: "Cut / Celine", index: "06", src: "https://picsum.photos/seed/katsher-celine/600/800", offset: { rotate: 4, x: 30, y: 10 } },
+    { label: "Brief / Aesop", index: "07", src: "https://picsum.photos/seed/katsher-aesop/600/800", offset: { rotate: 8, x: 60, y: 22 } },
+    { label: "Shot / Byredo", index: "08", src: "https://picsum.photos/seed/katsher-byredo/600/800", offset: { rotate: 12, x: 90, y: 36 } },
+    { label: "Set / Issey", index: "09", src: "https://picsum.photos/seed/katsher-issey/600/800", offset: { rotate: 16, x: 120, y: 52 } },
+    { label: "Cover / Six", index: "10", src: "https://picsum.photos/seed/katsher-six/600/800", offset: { rotate: 20, x: 150, y: 70 } },
+  ];
+
   return (
-    <div className="relative h-[380px] w-full md:h-[640px]">
-      <GalleryTile
-        label="Brief / Hermes"
-        index="01"
-        className="absolute bottom-0 left-0 h-[58%] w-[44%] animate-[rise_1s_ease-out_0.24s_both] md:bottom-12"
-        gradient="conic-gradient(from 220deg at 60% 40%, #ff6a00, #ff2d6f 25%, #6c2bd9 55%, #00c2c7 78%, #ff6a00)"
-      />
-      <GalleryTile
-        label="Shot / La Mer"
-        index="02"
-        className="absolute bottom-[8%] left-[28%] h-[78%] w-[42%] animate-[rise_1s_ease-out_0.4s_both] md:bottom-[16%]"
-        gradient="radial-gradient(120% 80% at 30% 20%, #f9fbff 0%, #b9d4ff 28%, #2c4f8c 55%, #07111f 95%)"
-        accent
-      />
-      <GalleryTile
-        label="Series / Horizon"
-        index="03"
-        className="absolute right-0 top-[8%] h-[64%] w-[58%] animate-[rise_1s_ease-out_0.56s_both]"
-        gradient="linear-gradient(170deg, #ffd29a 0%, #ff7a6b 40%, #b53077 75%, #1d0a2c 100%)"
-        bleed
-      />
+    <div className="relative h-[480px] w-full md:h-[680px]">
+      <div className="absolute left-1/2 top-1/2 h-[80%] w-[100%] -translate-x-1/2 -translate-y-1/2">
+        {tiles.map((t, i) => (
+          <GalleryTile
+            key={t.label}
+            label={t.label}
+            index={t.index}
+            src={t.src}
+            offset={t.offset}
+            zIndex={i + 1}
+            delay={0.18 + i * 0.06}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -122,44 +128,63 @@ function Gallery() {
 function GalleryTile({
   label,
   index,
-  className,
-  gradient,
-  accent,
-  bleed,
+  src,
+  offset,
+  zIndex,
+  delay,
 }: {
   label: string;
   index: string;
-  className: string;
-  gradient: string;
-  accent?: boolean;
-  bleed?: boolean;
+  src: string;
+  offset: { rotate: number; x: number; y: number };
+  zIndex: number;
+  delay: number;
 }) {
+  const restTransform = `translate(-50%, -50%) translate(${offset.x}px, ${offset.y}px) rotate(${offset.rotate}deg)`;
+
   return (
     <figure
-      className={`group relative overflow-hidden ring-1 ring-black/10 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] ${
-        bleed ? "translate-x-6" : ""
-      } ${className}`}
+      style={
+        {
+          zIndex,
+          animationDelay: `${delay}s`,
+          ["--rest" as string]: restTransform,
+        } as React.CSSProperties
+      }
+      className="group absolute left-1/2 top-1/2 aspect-[3/4] w-[44%] origin-center overflow-hidden bg-zinc-200 ring-1 ring-black/15 shadow-[0_18px_50px_-22px_rgba(0,0,0,0.55)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [animation:fade-in_0.9s_ease-out_both] [transform:var(--rest)] hover:z-50 hover:shadow-[0_44px_100px_-30px_rgba(0,0,0,0.6)] hover:[transform:translate(-50%,-50%)_translate(0,-26px)_rotate(0deg)_scale(1.08)]"
     >
-      <div className="absolute inset-0" style={{ background: gradient }} />
-      <div className="absolute inset-0 mix-blend-overlay opacity-60 [background:radial-gradient(120%_80%_at_50%_120%,rgba(255,255,255,0.55),transparent_60%)]" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={label}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+      />
       <div
         aria-hidden
-        className="absolute inset-0 opacity-30 mix-blend-soft-light"
+        className="pointer-events-none absolute inset-0 opacity-25 mix-blend-soft-light"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.85'/></svg>\")",
         }}
       />
-      {accent && (
-        <div className="absolute left-1/2 top-1/2 h-[58%] w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-gradient-to-b from-white/60 via-white/10 to-transparent blur-[2px]" />
-      )}
-      <figcaption className="absolute left-3 top-3 flex items-center gap-2 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-white/95 mix-blend-difference">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/30 opacity-0 transition duration-500 group-hover:opacity-100" />
+
+      <figcaption className="absolute left-3 top-3 flex items-center gap-2 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-white mix-blend-difference">
         <span className="grid h-1.5 w-1.5 place-items-center rounded-full bg-white" />
         {label}
       </figcaption>
-      <span className="absolute right-3 top-3 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-white/95 mix-blend-difference">
+      <span className="absolute right-3 top-3 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-white mix-blend-difference">
         {index}
       </span>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 px-3 pb-3 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-[9px] uppercase tracking-[0.22em] text-white mix-blend-difference">
+          <span>View case</span>
+          <span>→</span>
+        </div>
+        <div className="mt-1 h-px w-full bg-white/70 mix-blend-difference" />
+      </div>
     </figure>
   );
 }
