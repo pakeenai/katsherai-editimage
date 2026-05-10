@@ -1,15 +1,17 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ManifestoCard } from "@/components/landing/ManifestoCard";
+import LanguageToggle from "@/components/LanguageToggle";
 
-const NAV = [
-  { label: "Studio", href: "#studio" },
-  { label: "Showcase", href: "#showcase" },
-  { label: "Pipeline", href: "#pipeline" },
-  { label: "Journal", href: "#journal" },
-  { label: "Contact", href: "#contact" },
-];
-
-export default function LandingPage() {
+export default async function LandingPage() {
+  const t = await getTranslations();
+  const NAV = [
+    { label: t("nav.studio"), href: "#studio" },
+    { label: t("nav.showcase"), href: "#showcase" },
+    { label: t("nav.pipeline"), href: "#pipeline" },
+    { label: t("nav.journal"), href: "#journal" },
+    { label: t("nav.contact"), href: "#contact" },
+  ];
   return (
     <main className="relative min-h-svh overflow-hidden bg-[#f6f4ef] text-black">
       <GrainOverlay />
@@ -40,43 +42,44 @@ export default function LandingPage() {
           ))}
         </nav>
 
-        <Link
-          href="/login"
-          className="group inline-flex items-center gap-2 border border-black bg-black px-4 py-2.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-white transition hover:bg-white hover:text-black"
-        >
-          <span className="relative grid h-1.5 w-1.5 place-items-center">
-            <span className="absolute inset-0 rounded-full bg-emerald-400" />
-            <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
-          </span>
-          Enter Studio
-        </Link>
+        <div className="flex items-center gap-3">
+          <LanguageToggle />
+          <Link
+            href="/login"
+            className="group inline-flex items-center gap-2 border border-black bg-black px-4 py-2.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-white transition hover:bg-white hover:text-black"
+          >
+            <span className="relative grid h-1.5 w-1.5 place-items-center">
+              <span className="absolute inset-0 rounded-full bg-emerald-400" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
+            </span>
+            {t("nav.enterStudio")}
+          </Link>
+        </div>
       </header>
 
       <section className="relative z-10 grid grid-cols-1 gap-y-10 px-6 pt-10 md:grid-cols-12 md:gap-x-6 md:px-10 md:pt-14">
         <div className="md:col-span-7">
           <h1 className="font-[family-name:var(--font-display)] text-[clamp(72px,14vw,232px)] uppercase leading-[0.82] tracking-[-0.01em]">
             <span className="block animate-[rise_0.9s_ease-out_both]">
-              Katsher
+              {t("landing.heroLine1")}
             </span>
             <span
               className="block animate-[rise_0.9s_ease-out_0.08s_both] text-[#d94f00]"
               style={{ fontStyle: "italic" }}
             >
               <span className="font-[family-name:var(--font-serif)] italic">
-                ai
+                {t("landing.heroLine2")}
               </span>
             </span>
             <span className="block animate-[rise_0.9s_ease-out_0.16s_both]">
-              Marketing
+              {t("landing.heroLine3")}
             </span>
           </h1>
 
           <div className="mt-8 max-w-md animate-[rise_0.9s_ease-out_0.32s_both] font-[family-name:var(--font-mono)] text-[12px] uppercase leading-[1.55] tracking-[0.18em] text-black/85 md:mt-12">
-            <p>Katsher — AI image studio in Bangkok,</p>
-            <p>editing culture for luxury brands.</p>
-            <p className="mt-4 text-black/55">
-              Generate. Retouch. Upscale. Relight.
-            </p>
+            <p>{t("landing.tagline1")}</p>
+            <p>{t("landing.tagline2")}</p>
+            <p className="mt-4 text-black/55">{t("landing.tagline3")}</p>
           </div>
         </div>
 
@@ -189,19 +192,16 @@ function GalleryTile({
   );
 }
 
-function BottomMeta() {
+async function BottomMeta() {
+  const t = await getTranslations("landing");
   return (
     <footer className="relative z-10 mt-12 grid grid-cols-1 items-end gap-6 px-6 pb-6 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-black/60 md:grid-cols-3 md:px-10 md:pb-8">
       <div className="flex items-center gap-3">
         <span className="inline-block h-px w-10 bg-black/40" />
         <span>https://katsher.ai/studio</span>
       </div>
-      <div className="text-center text-black/45">
-        © 2026 — Crafting culture, pixel by pixel.
-      </div>
-      <div className="text-right text-black/45">
-        Bangkok / Paris / Always online
-      </div>
+      <div className="text-center text-black/45">{t("footerCopy")}</div>
+      <div className="text-right text-black/45">{t("footerLocation")}</div>
     </footer>
   );
 }

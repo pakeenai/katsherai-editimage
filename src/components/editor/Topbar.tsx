@@ -1,9 +1,11 @@
 "use client";
 
-import { Download, Share2, Undo2, Redo2 } from "lucide-react";
+import { Download, Share2, Undo2, Redo2, ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import { useEditor } from "@/store/editor";
 import { exportPNG, exportJPG } from "@/lib/canvas-actions";
 import { useState } from "react";
+import UserMenu from "./UserMenu";
 
 export default function Topbar() {
   const { canvas, projectName, setProjectName } = useEditor();
@@ -11,10 +13,22 @@ export default function Topbar() {
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-zinc-200 bg-white px-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 font-bold text-white">
+      <div className="flex items-center gap-2">
+        <Link
+          href="/dashboard"
+          aria-label="Back to dashboard"
+          title="Back to dashboard"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+        >
+          <ArrowLeft size={18} />
+        </Link>
+        <Link
+          href="/dashboard"
+          aria-label="Katsher AI"
+          className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 font-bold text-white"
+        >
           K
-        </div>
+        </Link>
         <input
           value={projectName}
           onChange={(e) => setProjectName(e.target.value)}
@@ -78,6 +92,8 @@ export default function Topbar() {
           <Share2 size={14} />
           Share
         </button>
+        <div className="mx-1 h-6 w-px bg-zinc-200" />
+        <UserMenu />
       </div>
     </header>
   );

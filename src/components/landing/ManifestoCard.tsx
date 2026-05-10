@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export function ManifestoCard() {
   const [dismissed, setDismissed] = useState(false);
+  const t = useTranslations("landing");
   if (dismissed) return null;
 
   return (
@@ -18,10 +20,10 @@ export function ManifestoCard() {
         />
         <div className="flex-1 pr-4">
           <p className="font-[family-name:var(--font-mono)] text-[9px] uppercase tracking-[0.22em] text-black/55">
-            Our recent manifesto
+            {t("manifestoLabel")}
           </p>
           <p className="mt-1 font-[family-name:var(--font-serif)] text-[15px] leading-[1.18] italic">
-            On the new craft of editing — when AI meets the eye.
+            {t("manifestoBody")}
           </p>
         </div>
         <button

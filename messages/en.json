@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "studio": "Studio",
+    "showcase": "Showcase",
+    "pipeline": "Pipeline",
+    "journal": "Journal",
+    "contact": "Contact",
+    "enterStudio": "Enter Studio",
+    "backHome": "← Back to home"
+  },
+  "landing": {
+    "heroLine1": "Katsher",
+    "heroLine2": "ai",
+    "heroLine3": "Marketing",
+    "tagline1": "Katsher — AI image studio in Bangkok,",
+    "tagline2": "editing culture for luxury brands.",
+    "tagline3": "Generate. Retouch. Upscale. Relight.",
+    "manifestoLabel": "Our recent manifesto",
+    "manifestoBody": "On the new craft of editing — when AI meets the eye.",
+    "footerCopy": "© 2026 — Crafting culture, pixel by pixel.",
+    "footerLocation": "Bangkok / Paris / Always online"
+  },
+  "login": {
+    "doorLabel": "Door No. 01 / Members only",
+    "headlineLine1": "Welcome",
+    "headlineLine2": "back,",
+    "headlineLine3": "maker.",
+    "subtitle": "Pick up where you left off — all your boards, layers, and edits are kept exactly as you left them.",
+    "trust1": "Encrypted by Supabase",
+    "trust2": "SOC 2 ready",
+    "signin": "Sign in",
+    "googleCta": "Continue with Google",
+    "or": "or",
+    "email": "Email",
+    "password": "Password",
+    "submitSignin": "Enter the studio",
+    "submitSignup": "Create your account",
+    "submitting": "One moment…",
+    "toggleToSignup": "New here? Create an account →",
+    "toggleToSignin": "Already a member? Sign in →",
+    "checkInbox": "Check your inbox to confirm your email.",
+    "mockHint": "Invalid credentials. Try admin@gmail.com / admin (mock mode).",
+    "agreement": "By continuing you agree to our terms & privacy policy."
+  },
+  "dashboard": {
+    "topbarSearch": "Quick search",
+    "sneakPeek": "Online",
+    "kicker": "The Studio / Workspace",
+    "headlinePart1": "What will you",
+    "headlineAccent": "design",
+    "headlinePart2": "today?",
+    "filters": {
+      "type": "Type",
+      "category": "Category",
+      "owner": "Owner",
+      "dateModified": "Date modified",
+      "anyType": "Any type"
+    },
+    "categories": {
+      "title": "Categories",
+      "cute": "Cute",
+      "fun": "Fun",
+      "scary": "Scary",
+      "serious": "Serious",
+      "formal": "Formal",
+      "advertising": "Advertising",
+      "more": "More"
+    },
+    "recents": {
+      "title": "Recents",
+      "edited": "Edited {when}"
+    },
+    "footerCopy": "© 2026 — Crafting culture, pixel by pixel.",
+    "footerLocation": "Bangkok / Paris / Always online"
+  },
+  "composer": {
+    "label": "Ask Katsher",
+    "placeholder": "Describe a scene, drop a brief, or ask for an edit…",
+    "addImage": "Add image",
+    "addType": "Add type",
+    "send": "Send",
+    "shortcut": "⌘ + ↵ to send",
+    "removeImage": "Remove {name}",
+    "removeType": "Remove {name}",
+    "regenerate": "Generate new image",
+    "openInEditor": "Open in editor",
+    "result": "Latest result",
+    "demoBadge": "Demo preview",
+    "noOutputYet": "{name} has no output yet. Try again in a moment.",
+    "captionFallback": "Untitled generation"
+  },
+  "userMenu": {
+    "signedInAs": "Signed in as",
+    "guest": "Guest",
+    "viewProfile": "View profile",
+    "settings": "Settings",
+    "package": "Package",
+    "free": "Free",
+    "logout": "Logout"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "th": "ภาษาไทย",
+    "switchTo": "Switch to {lang}"
+  }
+}

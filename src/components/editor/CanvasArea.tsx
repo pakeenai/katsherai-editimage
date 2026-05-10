@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import * as fabric from "fabric";
 import { useEditor } from "@/store/editor";
-import { deleteSelected } from "@/lib/canvas-actions";
+import { addImageFromURL, deleteSelected } from "@/lib/canvas-actions";
+import { touchRecent } from "@/lib/recents-touch";
 
 const DESIGN_W = 1080;
 const DESIGN_H = 1080;
@@ -12,7 +14,11 @@ export default function CanvasArea() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const elRef = useRef<HTMLCanvasElement>(null);
   const canvasRef = useRef<fabric.Canvas | null>(null);
-  const { setCanvas, bump, setSelected, zoom, setZoom } = useEditor();
+  const { setCanvas, bump, setSelected, zoom, setZoom, setProjectName } =
+    useEditor();
+  const params = useSearchParams();
+  const seedImage = params.get("image");
+  const seedTitle = params.get("title");
 
   useEffect(() => {
     if (!elRef.current) return;
@@ -25,6 +31,16 @@ export default function CanvasArea() {
     });
     canvasRef.current = canvas;
     setCanvas(canvas);
+
+    if (seedTitle) {
+      setProjectName(seedTitle);
+      touchRecent(seedTitle);
+    }
+    if (seedImage) {
+      addImageFromURL(canvas, seedImage).catch((err) => {
+        console.error("Failed to load seed image:", err);
+      });
+    }
 
     const handleSelection = () =>
       setSelected(canvas.getActiveObject() ?? null);
@@ -85,7 +101,7 @@ export default function CanvasArea() {
       setCanvas(null);
       canvasRef.current = null;
     };
-  }, [setCanvas, bump, setSelected, setZoom]);
+  }, [setCanvas, bump, setSelected, setZoom, setProjectName, seedImage, seedTitle]);
 
   // Apply zoom changes via CSS only — keeps backstore at full design resolution.
   useEffect(() => {

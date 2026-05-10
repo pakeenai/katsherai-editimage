@@ -80,6 +80,30 @@ export function addLine(canvas: fabric.Canvas) {
   canvas.requestRenderAll();
 }
 
+export async function addImageFromURL(canvas: fabric.Canvas, url: string) {
+  const img = await fabric.FabricImage.fromURL(url, {
+    crossOrigin: "anonymous",
+  });
+
+  const cw = canvas.getWidth();
+  const ch = canvas.getHeight();
+  const maxW = cw * 0.9;
+  const maxH = ch * 0.9;
+  const scale = Math.min(maxW / img.width!, maxH / img.height!, 1);
+
+  img.set({
+    left: cw / 2,
+    top: ch / 2,
+    originX: "center",
+    originY: "center",
+    scaleX: scale,
+    scaleY: scale,
+  });
+  canvas.add(img);
+  canvas.setActiveObject(img);
+  canvas.requestRenderAll();
+}
+
 export async function addImageFromFile(canvas: fabric.Canvas, file: File) {
   const url = URL.createObjectURL(file);
   try {

@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import { LoginForm } from "@/components/auth/LoginForm";
+import LanguageToggle from "@/components/LanguageToggle";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const t = await getTranslations("login");
+  const tNav = await getTranslations("nav");
+
   return (
     <main className="relative min-h-svh overflow-hidden bg-[#f6f4ef] text-black">
       <div
@@ -28,45 +33,47 @@ export default function LoginPage() {
           </span>
         </Link>
         <div />
-        <Link
-          href="/"
-          className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-black/55 transition hover:text-black"
-        >
-          ← Back to home
-        </Link>
+        <div className="flex items-center gap-3">
+          <LanguageToggle />
+          <Link
+            href="/"
+            className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-black/55 transition hover:text-black"
+          >
+            {tNav("backHome")}
+          </Link>
+        </div>
       </header>
 
       <section className="relative z-10 grid min-h-[calc(100svh-120px)] grid-cols-1 gap-y-12 px-6 pt-8 md:grid-cols-12 md:gap-x-8 md:px-10">
         <div className="md:col-span-7">
           <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-black/55">
             <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-black/65 align-middle" />
-            Door No. 01 / Members only
+            {t("doorLabel")}
           </p>
 
           <h1 className="mt-6 font-[family-name:var(--font-display)] text-[clamp(72px,12vw,196px)] uppercase leading-[0.85] tracking-[-0.01em]">
             <span className="block animate-[rise_0.9s_ease-out_both]">
-              Welcome
+              {t("headlineLine1")}
             </span>
             <span className="block animate-[rise_0.9s_ease-out_0.08s_both]">
               <span className="font-[family-name:var(--font-serif)] italic text-[#d94f00]">
-                back,
+                {t("headlineLine2")}
               </span>
             </span>
             <span className="block animate-[rise_0.9s_ease-out_0.16s_both]">
-              maker.
+              {t("headlineLine3")}
             </span>
           </h1>
 
           <p className="mt-10 max-w-md animate-[rise_0.9s_ease-out_0.32s_both] font-[family-name:var(--font-mono)] text-[12px] uppercase leading-[1.55] tracking-[0.18em] text-black/65">
-            Pick up where you left off — all your boards, layers, and edits
-            are kept exactly as you left them.
+            {t("subtitle")}
           </p>
 
           <div className="mt-10 hidden items-center gap-4 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-black/45 md:flex">
             <span className="inline-block h-px w-10 bg-black/35" />
-            <span>Encrypted by Supabase</span>
+            <span>{t("trust1")}</span>
             <span className="inline-block h-px w-10 bg-black/35" />
-            <span>SOC 2 ready</span>
+            <span>{t("trust2")}</span>
           </div>
         </div>
 
@@ -74,7 +81,7 @@ export default function LoginPage() {
           <div className="relative animate-[rise_0.9s_ease-out_0.4s_both] border border-black/85 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] md:p-8">
             <div className="mb-6 flex items-center justify-between">
               <span className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.28em] text-black/55">
-                Sign in
+                {t("signin")}
               </span>
               <span className="relative grid h-1.5 w-1.5 place-items-center">
                 <span className="absolute inset-0 rounded-full bg-emerald-500" />
@@ -87,7 +94,7 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-4 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-black/45">
-            By continuing you agree to our terms & privacy policy.
+            {t("agreement")}
           </p>
         </div>
       </section>

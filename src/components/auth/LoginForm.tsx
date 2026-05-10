@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
+import { findMockUser } from "@/lib/mock-users";
 
 type Mode = "signin" | "signup";
 
 export function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") ?? "/editor";
+  const next = params.get("next") ?? "/dashboard";
+  const t = useTranslations("login");
 
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
@@ -24,15 +27,20 @@ export function LoginForm() {
     setInfo(null);
     setLoading(true);
     try {
-      if (
-        mode === "signin" &&
-        email === "admin@gmail.com" &&
-        password === "admin"
-      ) {
+      if (mode === "signin" && findMockUser(email, password)) {
         document.cookie = `katsher-mock-auth=1; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`;
+        document.cookie = `katsher-mock-email=${encodeURIComponent(email.trim().toLowerCase())}; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`;
         router.push(next);
         router.refresh();
         return;
+      }
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+      const isPlaceholder =
+        !supabaseUrl ||
+        supabaseUrl.includes("placeholder") ||
+        supabaseUrl.includes("your-project-ref");
+      if (isPlaceholder) {
+        throw new Error(t("mockHint"));
       }
       const supabase = createClient();
       if (mode === "signin") {
@@ -52,7 +60,7 @@ export function LoginForm() {
           },
         });
         if (error) throw error;
-        setInfo("Check your inbox to confirm your email.");
+        setInfo(t("checkInbox"));
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
@@ -89,7 +97,7 @@ export function LoginForm() {
       >
         <span className="flex items-center gap-3">
           <GoogleMark />
-          Continue with Google
+          {t("googleCta")}
         </span>
         <Arrow />
       </button>
@@ -97,14 +105,14 @@ export function LoginForm() {
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-black/45">
         <span className="h-px bg-black/15" />
         <span className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.28em]">
-          or
+          {t("or")}
         </span>
         <span className="h-px bg-black/15" />
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <Field
-          label="Email"
+          label={t("email")}
           type="email"
           autoComplete="email"
           value={email}
@@ -112,7 +120,7 @@ export function LoginForm() {
           required
         />
         <Field
-          label="Password"
+          label={t("password")}
           type="password"
           autoComplete={
             mode === "signin" ? "current-password" : "new-password"
@@ -120,7 +128,7 @@ export function LoginForm() {
           value={password}
           onChange={(v) => setPassword(v)}
           required
-          minLength={6}
+          minLength={mode === "signup" ? 6 : undefined}
         />
 
         {error && (
@@ -140,10 +148,10 @@ export function LoginForm() {
           className="group mt-2 flex items-center justify-between border border-black bg-black px-4 py-3.5 font-[family-name:var(--font-mono)] text-[12px] uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black disabled:opacity-50"
         >
           {loading
-            ? "One moment…"
+            ? t("submitting")
             : mode === "signin"
-              ? "Enter the studio"
-              : "Create your account"}
+              ? t("submitSignin")
+              : t("submitSignup")}
           <Arrow />
         </button>
       </form>
@@ -154,8 +162,8 @@ export function LoginForm() {
         className="self-start font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-black/55 underline-offset-4 transition hover:text-black hover:underline"
       >
         {mode === "signin"
-          ? "New here? Create an account →"
-          : "Already a member? Sign in →"}
+          ? t("toggleToSignup")
+          : t("toggleToSignin")}
       </button>
     </div>
   );

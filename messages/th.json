@@ -1,0 +1,107 @@
+{
+  "nav": {
+    "studio": "สตูดิโอ",
+    "showcase": "ผลงาน",
+    "pipeline": "บริการ",
+    "journal": "บทความ",
+    "contact": "ติดต่อ",
+    "enterStudio": "เข้าสู่สตูดิโอ",
+    "backHome": "← กลับหน้าแรก"
+  },
+  "landing": {
+    "heroLine1": "Katsher",
+    "heroLine2": "ai",
+    "heroLine3": "Marketing",
+    "tagline1": "Katsher — สตูดิโอภาพ AI ในกรุงเทพฯ",
+    "tagline2": "ขัดเกลาภาพให้แบรนด์ลักชัวรี",
+    "tagline3": "สร้าง. รีทัช. ขยายภาพ. ปรับแสง.",
+    "manifestoLabel": "แถลงการณ์ล่าสุด",
+    "manifestoBody": "ว่าด้วยศิลปะการแต่งภาพยุคใหม่ — เมื่อ AI พบกับสายตามนุษย์",
+    "footerCopy": "© 2026 — สร้างวัฒนธรรมทีละพิกเซล",
+    "footerLocation": "กรุงเทพฯ / ปารีส / ออนไลน์ตลอดเวลา"
+  },
+  "login": {
+    "doorLabel": "ประตูหมายเลข 01 / เฉพาะสมาชิก",
+    "headlineLine1": "ยินดี",
+    "headlineLine2": "ต้อนรับ",
+    "headlineLine3": "ครีเอเตอร์",
+    "subtitle": "กลับมาทำงานต่อได้ทันที — บอร์ด เลเยอร์ และงานของคุณยังอยู่ครบ",
+    "trust1": "เข้ารหัสด้วย Supabase",
+    "trust2": "พร้อม SOC 2",
+    "signin": "เข้าสู่ระบบ",
+    "googleCta": "เข้าสู่ระบบด้วย Google",
+    "or": "หรือ",
+    "email": "อีเมล",
+    "password": "รหัสผ่าน",
+    "submitSignin": "เข้าสู่สตูดิโอ",
+    "submitSignup": "สมัครสมาชิก",
+    "submitting": "รอสักครู่…",
+    "toggleToSignup": "ยังไม่ได้สมัคร? สร้างบัญชีใหม่ →",
+    "toggleToSignin": "เป็นสมาชิกอยู่แล้ว? เข้าสู่ระบบ →",
+    "checkInbox": "เช็คอีเมลเพื่อยืนยันบัญชีของคุณ",
+    "mockHint": "ข้อมูลไม่ถูกต้อง ลอง admin@gmail.com / admin (โหมดทดสอบ)",
+    "agreement": "เมื่อเข้าใช้งานคุณยอมรับข้อตกลงและนโยบายความเป็นส่วนตัวของเรา"
+  },
+  "dashboard": {
+    "topbarSearch": "ค้นหาด่วน",
+    "sneakPeek": "ออนไลน์",
+    "kicker": "สตูดิโอ / พื้นที่ทำงาน",
+    "headlinePart1": "วันนี้คุณ",
+    "headlineAccent": "อยากออกแบบ",
+    "headlinePart2": "อะไร?",
+    "filters": {
+      "type": "ประเภท",
+      "category": "หมวดหมู่",
+      "owner": "เจ้าของ",
+      "dateModified": "วันที่แก้ไข",
+      "anyType": "ทุกประเภท"
+    },
+    "categories": {
+      "title": "ประเภท",
+      "cute": "น่ารัก",
+      "fun": "สนุกสนาน",
+      "scary": "น่ากลัว",
+      "serious": "จริงจัง",
+      "formal": "ทางการ",
+      "advertising": "โฆษณา",
+      "more": "เพิ่มเติม"
+    },
+    "recents": {
+      "title": "ล่าสุด",
+      "edited": "แก้ไขเมื่อ {when}"
+    },
+    "footerCopy": "© 2026 — สร้างวัฒนธรรมทีละพิกเซล",
+    "footerLocation": "กรุงเทพฯ / ปารีส / ออนไลน์ตลอดเวลา"
+  },
+  "composer": {
+    "label": "ถาม Katsher",
+    "placeholder": "อธิบายภาพที่อยากได้ วาง brief หรือสั่งแก้ไข…",
+    "addImage": "เพิ่มรูป",
+    "addType": "เพิ่มประเภท",
+    "send": "ส่ง",
+    "shortcut": "⌘ + ↵ เพื่อส่ง",
+    "removeImage": "ลบ {name}",
+    "removeType": "ลบ {name}",
+    "regenerate": "สร้างรูปใหม่",
+    "openInEditor": "เปิดในตัวแก้ไข",
+    "result": "ผลลัพธ์ล่าสุด",
+    "demoBadge": "ตัวอย่าง",
+    "noOutputYet": "{name} ยังไม่มีผลลัพธ์ ลองอีกครั้งในอีกสักครู่",
+    "captionFallback": "ไม่มีคำบรรยาย"
+  },
+  "userMenu": {
+    "signedInAs": "เข้าใช้งานในชื่อ",
+    "guest": "ผู้เยี่ยมชม",
+    "viewProfile": "ดูโปรไฟล์",
+    "settings": "ตั้งค่า",
+    "package": "แพ็กเกจ",
+    "free": "ฟรี",
+    "logout": "ออกจากระบบ"
+  },
+  "language": {
+    "label": "ภาษา",
+    "en": "English",
+    "th": "ภาษาไทย",
+    "switchTo": "เปลี่ยนเป็น {lang}"
+  }
+}

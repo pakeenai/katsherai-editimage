@@ -33,7 +33,8 @@ export async function updateSession(request: NextRequest) {
   const isAuthed = Boolean(user) || mockAuth;
 
   const { pathname } = request.nextUrl;
-  const isProtected = pathname.startsWith("/editor");
+  const isProtected =
+    pathname.startsWith("/editor") || pathname.startsWith("/dashboard");
   const isAuthRoute = pathname === "/login";
 
   if (!isAuthed && isProtected) {
@@ -45,7 +46,7 @@ export async function updateSession(request: NextRequest) {
 
   if (isAuthed && isAuthRoute) {
     const url = request.nextUrl.clone();
-    url.pathname = "/editor";
+    url.pathname = "/dashboard";
     url.search = "";
     return NextResponse.redirect(url);
   }
