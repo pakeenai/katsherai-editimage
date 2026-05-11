@@ -105,6 +105,7 @@ export default function PromptComposer() {
         content?: string | null;
         image?: string | null;
         demo?: boolean;
+        status?: "done" | "pending";
         error?: string;
       };
       if (!res.ok || data.error) {
@@ -124,6 +125,15 @@ export default function PromptComposer() {
           image: data.image,
           demo: Boolean(data.demo),
           agentName: data.agent?.name ?? "Agent",
+        });
+        return;
+      }
+      if (data.status === "pending") {
+        setStatus({
+          kind: "info",
+          text:
+            (data.agent?.name ?? "Agent") +
+            " is still working — click Send again in a moment.",
         });
         return;
       }
